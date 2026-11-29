@@ -118,13 +118,13 @@ export default function FAQCTA() {
             </h2>
 
             <p className="text-lg text-text-muted">
-              Join 10,000+ creators who use OptiNova daily to write, design, optimize, and grow. No credit card required.
+              Write, design, optimize, and grow with one set of tools. Start free today. No credit card required.
             </p>
 
             <ul className="space-y-3">
               {[
                 "40 free AI generations daily",
-                "Unlimited basic tool usage",
+                "All tools included on the free plan",
                 "Multilingual support (English, Urdu, Hindi)",
                 "No credit card needed",
               ].map((feature, i) => (

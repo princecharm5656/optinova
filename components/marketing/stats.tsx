@@ -3,13 +3,14 @@
 import Section from "@/components/wrapper/section";
 import { useEffect, useState, useRef } from "react";
 
+// Facts about the product (they match the limits in supabase/limits.sql). Update them if you change a limit.
 const stats = [
-  { value: 10000, suffix: "+", label: "Active Creators", icon: "👥" },
-  { value: 500000, suffix: "+", label: "Tools Generated", icon: "⚡" },
-  { value: 99.9, suffix: "%", label: "Uptime", icon: "🚀" },
-  { value: 4.9, suffix: "★", label: "User Rating", icon: "⭐" },
-  { value: 150, suffix: "+", label: "Countries", icon: "🌍" },
-  { value: 24, suffix: "/7", label: "AI Available", icon: "🤖" },
+  { value: 17, suffix: "", label: "Tools Available", icon: "🧰" },
+  { value: 40, suffix: "", label: "Free AI Generations / Day", icon: "⚡" },
+  { value: 10, suffix: "", label: "Free Blueprints / Day", icon: "🚀" },
+  { value: 60, suffix: "", label: "Free Images / Day", icon: "🎨" },
+  { value: 400, suffix: "", label: "Pro AI Generations / Day", icon: "💎" },
+  { value: 30, suffix: "", label: "Days Per Pro Month", icon: "🗓️" },
 ];
 
 function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {

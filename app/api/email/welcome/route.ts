@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
           <li>Try AI Caption Generator (Instagram/TikTok)</li>
           <li>Generate hashtags automatically</li>
           <li>Save outputs to your history</li>
-          <li>Upgrade to Pro for unlimited AI</li>
+          <li>Upgrade to Pro for 10x higher daily limits</li>
         </ul>
         <p>
           <a href="https://optinova-black.vercel.app/dashboard" 
@@ -46,6 +46,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("Welcome email error:", error?.message || error);
+    return NextResponse.json({ error: "Something went wrong." }, { status: 500 });
   }
 }

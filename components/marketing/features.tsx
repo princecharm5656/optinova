@@ -161,7 +161,7 @@ export default function Features() {
       {/* Bottom CTA */}
       <div className="text-center mt-16">
         <p className="text-text-muted">
-          And <span className="text-cyan-accent font-semibold">500+ more tools</span> coming soon
+          More tools are on the way. <Link href="/tools" className="text-cyan-accent font-semibold hover:underline">See everything available today</Link>
         </p>
       </div>
     </Section>

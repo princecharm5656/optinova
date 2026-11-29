@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   LogOut,
+  Menu,
+  X,
   Sparkles,
   FileText,
   Image as ImageIcon,
@@ -32,6 +34,7 @@ export default function DashboardPage() {
   const [user, setUser] = useState<any>(null);
   const [userId, setUserId] = useState<string>("");
   const [loading, setLoading] = useState(true);
+  const [navOpen, setNavOpen] = useState(false); // mobile menu
   const [me, setMe] = useState<{ name: string | null; isAdmin: boolean } | null>(null);
   const [usage, setUsage] = useState<{
     paid: boolean;
@@ -99,7 +102,23 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-base text-text-base">
-      <aside className="fixed left-0 top-0 bottom-0 w-64 bg-elevated border-r border-base-color p-6 flex flex-col">
+      {/* Phone: slim top bar with a menu button. The sidebar slides in over the page. */}
+      <div className="md:hidden sticky top-0 z-20 flex items-center gap-3 bg-base border-b border-base-color px-4 py-3">
+        <button onClick={() => setNavOpen(true)} aria-label="Open menu" className="p-1 text-text-base">
+          <Menu size={24} />
+        </button>
+        <Link href="/" className="text-lg font-bold bg-gradient-to-r from-cyan-accent to-purple-400 bg-clip-text text-transparent">OptiNova</Link>
+      </div>
+      {navOpen && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={() => setNavOpen(false)} />}
+
+      <aside
+        className={`fixed left-0 top-0 bottom-0 z-40 w-64 bg-elevated border-r border-base-color p-6 flex flex-col transition-transform duration-200 md:translate-x-0 ${
+          navOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <button onClick={() => setNavOpen(false)} aria-label="Close menu" className="md:hidden absolute right-4 top-4 p-1 text-text-muted hover:text-text-base">
+          <X size={20} />
+        </button>
         <Link
           href="/"
           className="text-2xl font-bold bg-gradient-to-r from-cyan-accent to-purple-400 bg-clip-text text-transparent mb-8 block"
@@ -122,6 +141,7 @@ export default function DashboardPage() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setNavOpen(false)}
               className={`block px-4 py-2 rounded-lg transition-colors hover:bg-base hover:text-text-base ${
                 item.href === "/dashboard" ? "bg-base text-text-base" : "text-text-muted"
               }`}
@@ -164,7 +184,7 @@ export default function DashboardPage() {
         </div>
       </aside>
 
-      <main className="ml-64 p-8">
+      <main className="md:ml-64 p-4 md:p-8">
           <PlanBanner />
         <WelcomeModal />
         <div className="max-w-6xl mx-auto space-y-8">
@@ -176,7 +196,7 @@ export default function DashboardPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <SearchBar />
 
               <Link

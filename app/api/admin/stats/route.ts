@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin, adminDb, listAllUsers, fetchAll } from "@/lib/admin";
 import { describeSubscription, isRunning } from "@/lib/subscription";
+import { summarizeRevenue } from "@/lib/admin-billing";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -81,7 +82,16 @@ export async function GET() {
     const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
     const activeUsers = users.filter((u) => u.last_sign_in_at && +new Date(u.last_sign_in_at) > sevenDaysAgo).length;
 
+    // REAL revenue = what you recorded in the payments ledger (null until supabase/billing.sql is run).
+    let payments: ReturnType<typeof summarizeRevenue> | null = null;
+    try {
+      payments = summarizeRevenue(await fetchAll(db, "payments", "amount, currency, created_at"));
+    } catch (e: any) {
+      console.error("[admin/stats] payments:", e?.message || e);
+    }
+
     return NextResponse.json({
+      payments,
       totalUsers: users.length,
       activeUsers,
       proUsers: subs.length,

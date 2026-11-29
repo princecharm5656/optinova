@@ -29,7 +29,7 @@ export default function Hero() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <Link href="/signup">
-            <Button size="lg" className="bg-cyan-400 text-black font-semibold hover:bg-cyan-300">
+            <Button size="lg" className="bg-cyan-accent text-black hover:bg-cyan-accent/90">
               Start Building Free →
             </Button>
           </Link>
@@ -39,17 +39,14 @@ export default function Hero() {
             </Button>
           </Link>
         </div>
-        <div className="flex items-center gap-6 pt-4">
-          <div className="flex -space-x-2">
-            <div className="w-8 h-8 rounded-full bg-cyan-accent/30 border-2 border-base" />
-            <div className="w-8 h-8 rounded-full bg-purple-400/30 border-2 border-base" />
-            <div className="w-8 h-8 rounded-full bg-indigo-500/30 border-2 border-base" />
-            <div className="w-8 h-8 rounded-full bg-cyan-accent/30 border-2 border-base" />
-          </div>
-          <p className="text-sm text-text-muted">
-            <span className="text-text-base font-semibold">10,000+</span> creators building with OptiNova
-          </p>
-        </div>
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 text-sm text-text-muted">
+          {["Free to start", "No credit card", "17 tools in one place"].map((t) => (
+            <li key={t} className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-accent" />
+              {t}
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

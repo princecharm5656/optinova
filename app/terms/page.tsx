@@ -87,9 +87,9 @@ export default function TermsPage() {
             <div>
               <h2 className="text-2xl font-bold text-cyan-accent mb-3">7. Free Tier & Paid Plans</h2>
               <ul className="list-disc list-inside space-y-1 ml-4 text-text-muted">
-                <li><strong>Free tier:</strong> 5 AI generations per day, subject to fair use</li>
-                <li><strong>Pro plan:</strong> $9/month or equivalent in local currency, unlimited usage</li>
-                <li><strong>Teams plan:</strong> $29/month, for team workspaces</li>
+                <li><strong>Free tier:</strong> 40 AI generations, 60 images and 10 business blueprints per day, subject to fair use</li>
+                <li><strong>Pro plan:</strong> $9 per 30 days or the equivalent in local currency, with higher daily limits (400 AI generations, 600 images and 100 business blueprints per day). Plans are paid one period at a time and do not renew automatically.</li>
+                <li><strong>Teams plan:</strong> not available yet</li>
                 <li>Pricing may change with 30 days notice</li>
                 <li>Refunds per our Refund Policy</li>
               </ul>

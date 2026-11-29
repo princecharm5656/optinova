@@ -47,12 +47,12 @@ export default function WelcomeModal() {
           <div className="space-y-3 text-left bg-base rounded-xl p-6">
             <Step number={1} text="Try your first AI tool (AI Caption recommended)" />
             <Step number={2} text="Save outputs to history (auto-saved)" />
-            <Step number={3} text="Upgrade to Pro for unlimited AI generations" />
+            <Step number={3} text="Upgrade to Pro for 10x higher daily limits" />
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
             <Link href="/tools/caption">
-              <Button onClick={handleClose} className="bg-cyan-400 text-black font-semibold hover:bg-cyan-300">
+              <Button onClick={handleClose} className="bg-cyan-accent text-black">
                 Start First Tool
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
@@ -70,7 +70,7 @@ export default function WelcomeModal() {
 function Step({ number, text }: { number: number; text: string }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="w-6 h-6 rounded-full bg-cyan-400 text-black font-semibold hover:bg-cyan-300 text-sm font-bold flex items-center justify-center flex-shrink-0">
+      <div className="w-6 h-6 rounded-full bg-cyan-accent text-black text-sm font-bold flex items-center justify-center flex-shrink-0">
         {number}
       </div>
       <p className="text-text-base">{text}</p>

@@ -10,6 +10,11 @@ const ROUTES = [
   ["app/api/subscription/route.ts", ["GET"], "YOUR OWN plan (banner, account page, menu)"],
   ["app/api/admin/subscription/route.ts", ["POST"], "ADMIN: give / extend / end a plan"],
   ["app/api/admin/users/route.ts", ["GET"], "admin: list of users with plans"],
+  ["app/api/admin/payments/route.ts", ["GET", "POST"], "ADMIN: pending payments, approve / reject, revenue"],
+  ["app/api/admin/remind/route.ts", ["POST"], "ADMIN: plan-ending reminders"],
+  ["app/api/billing/route.ts", ["GET"], "USER: own promo code + payment requests"],
+  ["app/api/billing/promo/route.ts", ["POST"], "USER: apply a promo code"],
+  ["app/api/billing/request/route.ts", ["POST"], "USER: \"I have paid\" request"],
   ["app/api/admin/stats/route.ts", ["GET"], "admin: dashboard numbers"],
   ["app/api/usage/route.ts", ["GET"], "daily usage for the menu / dashboard"],
   ["app/api/me/route.ts", ["GET"], "who is logged in"],
@@ -21,7 +26,8 @@ const ROUTES = [
 
 const FILES = [
   "lib/subscription.ts", "lib/use-subscription.ts", "lib/usage.ts", "lib/admin.ts",
-  "lib/payment.ts", "components/magic/plan-banner.tsx", "components/magic/plan-card.tsx",
+  "lib/payment.ts", "lib/pricing.ts", "lib/mailer.ts", "lib/reminders.ts", "lib/admin-billing.ts", "lib/session.ts",
+  "components/magic/plan-banner.tsx", "components/magic/plan-card.tsx", "components/marketing/how-it-works.tsx",
 ];
 
 const read = (f) => (fs.existsSync(path.join(root, f)) ? fs.readFileSync(path.join(root, f), "utf8") : null);
@@ -58,6 +64,9 @@ if (own && own.includes("adminDb")) {
   say(false, "app/api/subscription/route.ts contains the ADMIN route (adminDb). The two files are swapped or overwritten.");
 }
 
+if (read("components/marketing/testimonials.tsx") !== null) {
+  say(false, "components/marketing/testimonials.tsx still exists. It contains INVENTED customer quotes. Delete it.");
+}
 console.log("");
 for (const f of FILES) say(read(f) !== null, `${f}  ${read(f) !== null ? "exists" : "is MISSING"}`);
 

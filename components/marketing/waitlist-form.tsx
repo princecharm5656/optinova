@@ -44,7 +44,7 @@ export default function WaitlistForm({ source = "homepage" }: { source?: string 
       <div className="text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-accent/20 text-cyan-accent text-sm">
           <Sparkles className="w-4 h-4" />
-          Join 10,000+ creators
+          Early access list
         </div>
 
         <h3 className="text-3xl font-bold">
@@ -69,7 +69,7 @@ export default function WaitlistForm({ source = "homepage" }: { source?: string 
           <Button
             type="submit"
             disabled={loading}
-            className="bg-cyan-400 text-black font-semibold hover:bg-cyan-300"
+            className="bg-cyan-accent text-black hover:bg-cyan-accent/90"
             size="lg"
           >
             {loading ? (
