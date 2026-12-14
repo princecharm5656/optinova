@@ -156,7 +156,7 @@ export default function AdminUpgradePage() {
         <div className="max-w-4xl mx-auto space-y-6">
           <div>
             <h1 className="text-3xl font-bold">Admin: Manage Subscriptions</h1>
-            <p className="text-text-muted">Verify the payment first, then give or extend Pro.</p>
+            <p className="text-text-muted">Verify the payment first, then give or extend Pro. <a href="/admin/setup" className="text-cyan-accent underline">Setup check</a></p>
           </div>
 
           {/* Revenue (real, from the payments you recorded) */}

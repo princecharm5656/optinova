@@ -2,6 +2,7 @@
 
 import Section from "@/components/wrapper/section";
 import Container from "@/components/shared/container";
+import SupportEmail from "@/components/shared/support-email";
 
 export default function PrivacyPage() {
   return (
@@ -11,7 +12,7 @@ export default function PrivacyPage() {
           <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-accent to-purple-400 bg-clip-text text-transparent">
             Privacy Policy
           </h1>
-          <p className="text-text-muted">Last updated: August 7, 2026</p>
+          <p className="text-text-muted">Last updated: December 2026</p>
 
           <div className="space-y-6 mt-8 text-text-base">
             
@@ -31,7 +32,8 @@ export default function PrivacyPage() {
               <ul className="list-disc list-inside space-y-1 ml-4 text-text-muted">
                 <li>Email address (required for account creation)</li>
                 <li>Authentication data (managed by Supabase)</li>
-                <li>Optional profile information</li>
+                <li>Optional profile information you choose to add in My Account (name, phone number, country, city, address, business name)</li>
+                <li>When you tell us you paid for a plan: the payment method, amount and reference number you enter</li>
               </ul>
 
               <h3 className="text-xl font-semibold mt-4">2.2 Usage Data</h3>
@@ -89,6 +91,8 @@ export default function PrivacyPage() {
                 <li><strong>Vercel:</strong> Website hosting and CDN</li>
                 <li><strong>Groq AI:</strong> AI text generation (prompts sent to API)</li>
                 <li><strong>Pollinations.ai:</strong> AI image generation</li>
+                <li><strong>Gmail (Google):</strong> sending plan reminder emails</li>
+                <li><strong>Your bank, PayPal or Payoneer:</strong> when you choose to pay for a plan, the payment is handled by them</li>
               </ul>
               <p className="mt-3 text-text-muted">
                 These services have their own privacy policies. We are not responsible 
@@ -117,11 +121,11 @@ export default function PrivacyPage() {
                 <li><strong>Access:</strong> Request a copy of your data</li>
                 <li><strong>Correction:</strong> Update inaccurate information</li>
                 <li><strong>Deletion:</strong> Request account and data deletion</li>
-                <li><strong>Export:</strong> Download all your data (coming soon)</li>
+                <li><strong>Export:</strong> Download all your data from My Account, Security &amp; data</li>
                 <li><strong>Opt-out:</strong> Unsubscribe from emails</li>
               </ul>
               <p className="mt-3">
-                Contact us at <a href="mailto:privacy@optinova.com" className="text-cyan-accent">privacy@optinova.com</a> to exercise these rights.
+                Contact us at <SupportEmail className="text-cyan-accent" /> to exercise these rights.
               </p>
             </Section_>
 
@@ -176,7 +180,7 @@ export default function PrivacyPage() {
             <Section_ title="13. Contact Us">
               <p>For privacy questions or concerns:</p>
               <ul className="list-none space-y-1 ml-4 mt-2 text-text-muted">
-                <li>📧 Email: privacy@optinova.com</li>
+                <li>📧 Email: <SupportEmail className="text-cyan-accent" /></li>
                 <li>🌐 Website: optinova-black.vercel.app</li>
                 <li>👤 Founder: Ram Dhingana</li>
               </ul>

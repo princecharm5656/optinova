@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Set ADMIN_EMAIL in .env.local / Vercel (server-only, no NEXT_PUBLIC_ prefix).
-const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "ram@optinova.com").trim().replace(/^["']+|["']+$/g, "").toLowerCase();
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().replace(/^["']+|["']+$/g, "").toLowerCase();
 
 // If Supabase is slow or unreachable, don't hold every request for ~25s.
 const AUTH_TIMEOUT_MS = 4000;
@@ -67,7 +67,7 @@ export async function updateSession(request: NextRequest) {
   // Protect admin routes: must be logged in, email verified, and the admin email.
   if (path.startsWith("/admin")) {
     if (!user) return redirectTo("/login");
-    const isAdmin = !!user.email_confirmed_at && user.email?.toLowerCase() === ADMIN_EMAIL;
+    const isAdmin = ADMIN_EMAIL !== "" && !!user.email_confirmed_at && user.email?.toLowerCase() === ADMIN_EMAIL;
     if (!isAdmin) return redirectTo("/dashboard");
   }
 

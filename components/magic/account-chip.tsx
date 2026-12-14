@@ -184,6 +184,11 @@ export default function AccountChip({ global = false }: { global?: boolean }) {
                 <ShieldCheck size={15} /> Admin panel
               </Link>
             )}
+            {me.isAdmin && (
+              <Link href="/admin/setup" role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-2.5 rounded-lg px-2 py-2 text-purple-200 hover:bg-white/5">
+                <ShieldCheck size={15} /> Setup check
+              </Link>
+            )}
           </nav>
 
           <button onClick={logout} role="menuitem" className="mt-1 flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-gray-300 hover:bg-white/5 hover:text-white">

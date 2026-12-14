@@ -7,7 +7,8 @@
 //   NEXT_PUBLIC_PAY_ACCOUNT_NUMBER   account number
 //   NEXT_PUBLIC_PAY_IBAN             IBAN
 //   NEXT_PUBLIC_PAY_SWIFT            SWIFT code (optional, for international transfers)
-//   NEXT_PUBLIC_PAYONEER_EMAIL       (optional) your Payoneer account email, for Payoneer-to-Payoneer transfers
+//   NEXT_PUBLIC_PAYONEER_REQUESTS    (optional) 1 = offer Payoneer without showing any email (customer asks, you send a payment request)
+//   NEXT_PUBLIC_PAYONEER_EMAIL       (optional) your Payoneer account email, for Payoneer-to-Payoneer transfers (it becomes PUBLIC)
 //   NEXT_PUBLIC_PAYPAL_EMAIL         (optional) ONLY if your PayPal account can really receive money
 //   NEXT_PUBLIC_PAYPAL_ME            (optional) your paypal.me link
 //   NEXT_PUBLIC_SUPPORT_EMAIL        an inbox you really read
@@ -24,6 +25,8 @@ export const PAYMENT = {
   paypalEmail: clean(process.env.NEXT_PUBLIC_PAYPAL_EMAIL),
   paypalMe: clean(process.env.NEXT_PUBLIC_PAYPAL_ME),
   payoneerEmail: clean(process.env.NEXT_PUBLIC_PAYONEER_EMAIL),
+  // "1" = offer Payoneer WITHOUT showing your Payoneer email: customers ask you for a payment request instead.
+  payoneerRequests: clean(process.env.NEXT_PUBLIC_PAYONEER_REQUESTS) === "1",
   supportEmail: clean(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
   whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP).replace(/\D/g, ""),
 };
@@ -32,4 +35,4 @@ export const PAYMENT = {
 export const bankConfigured = !!(PAYMENT.bankName && PAYMENT.accountTitle && (PAYMENT.accountNumber || PAYMENT.iban));
 
 export const paypalConfigured = !!(PAYMENT.paypalEmail || PAYMENT.paypalMe);
-export const payoneerConfigured = !!PAYMENT.payoneerEmail;
+export const payoneerConfigured = !!(PAYMENT.payoneerEmail || PAYMENT.payoneerRequests);

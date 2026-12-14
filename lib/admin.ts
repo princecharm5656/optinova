@@ -3,10 +3,11 @@ import { createClient as createAdminClient } from "@supabase/supabase-js";
 
 // Same rule as proxy.ts: logged in + verified email + the admin email.
 // trim() + quote-stripping: a stray space or "quotes" pasted into Vercel would otherwise break the match.
-const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "ram@optinova.com").trim().replace(/^["']+|["']+$/g, "").toLowerCase();
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().replace(/^["']+|["']+$/g, "").toLowerCase();
 
+// If ADMIN_EMAIL is not set, NOBODY is admin (safer than guessing an address).
 const isAdminUser = (user: { email?: string | null; email_confirmed_at?: string | null }) =>
-  !!user.email_confirmed_at && user.email?.toLowerCase() === ADMIN_EMAIL;
+  ADMIN_EMAIL !== "" && !!user.email_confirmed_at && user.email?.toLowerCase() === ADMIN_EMAIL;
 
 export type Me = { loggedIn: false } | { loggedIn: true; email: string; name: string | null; isAdmin: boolean };
 

@@ -248,10 +248,10 @@ export default function UpgradePage() {
               {payoneerConfigured && (
                 <div className="space-y-2">
                   <p className="text-sm font-semibold">Payoneer</p>
-                  <CopyRow label="Send to Payoneer email" value={PAYMENT.payoneerEmail} />
+                  {PAYMENT.payoneerEmail && <CopyRow label="Send to Payoneer email" value={PAYMENT.payoneerEmail} />}
                   <CopyRow label="Amount" value={formatMoney(usd, "USD")} />
                   <p className="text-xs text-text-muted">
-                    No Payoneer account? Ask us for a payment request and you can pay by card or bank.{" "}
+                    {PAYMENT.payoneerEmail ? "No Payoneer account? Ask us for a payment request and you can pay by card or bank." : "Ask us for a payment request. We send you a secure link and you can pay by card or bank."}{" "}
                     <a href={contactHref} className="text-cyan-accent underline" target={contactHref.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">Ask for a payment request</a>
                   </p>
                 </div>

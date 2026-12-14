@@ -12,6 +12,7 @@ const ROUTES = [
   ["app/api/admin/users/route.ts", ["GET"], "admin: list of users with plans"],
   ["app/api/admin/payments/route.ts", ["GET", "POST"], "ADMIN: pending payments, approve / reject, revenue"],
   ["app/api/admin/remind/route.ts", ["POST"], "ADMIN: plan-ending reminders"],
+  ["app/api/admin/setup/route.ts", ["GET", "POST"], "ADMIN: setup check + test email"],
   ["app/api/billing/route.ts", ["GET"], "USER: own promo code + payment requests"],
   ["app/api/billing/promo/route.ts", ["POST"], "USER: apply a promo code"],
   ["app/api/billing/request/route.ts", ["POST"], "USER: \"I have paid\" request"],
@@ -26,7 +27,7 @@ const ROUTES = [
 
 const FILES = [
   "lib/subscription.ts", "lib/use-subscription.ts", "lib/usage.ts", "lib/admin.ts",
-  "lib/payment.ts", "lib/pricing.ts", "lib/mailer.ts", "lib/reminders.ts", "lib/admin-billing.ts", "lib/session.ts",
+  "lib/payment.ts", "lib/pricing.ts", "lib/mailer.ts", "lib/reminders.ts", "lib/admin-billing.ts", "lib/session.ts", "lib/setup-check.ts", "components/shared/support-email.tsx",
   "components/magic/plan-banner.tsx", "components/magic/plan-card.tsx", "components/marketing/how-it-works.tsx",
 ];
 

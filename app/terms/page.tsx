@@ -2,6 +2,7 @@
 
 import Section from "@/components/wrapper/section";
 import Container from "@/components/shared/container";
+import SupportEmail from "@/components/shared/support-email";
 
 export default function TermsPage() {
   return (
@@ -170,7 +171,7 @@ export default function TermsPage() {
               <h2 className="text-2xl font-bold text-cyan-accent mb-3">15. Contact</h2>
               <p>For questions about these Terms:</p>
               <ul className="list-none space-y-1 ml-4 mt-2 text-text-muted">
-                <li>📧 Email: legal@optinova.com</li>
+                <li>📧 Email: <SupportEmail className="text-cyan-accent" /></li>
                 <li>👤 Founder: Ram Dhingana</li>
                 <li>🌐 Website: optinova-black.vercel.app</li>
               </ul>
